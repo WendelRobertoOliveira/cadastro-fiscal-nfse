@@ -1,7 +1,7 @@
 (function(root) {
   'use strict';
   const regimes = ['NENHUM', 'SIMPLES NACIONAL', 'SIMPLES NACIONAL - EXCESSO', 'NORMAL - LUCRO PRESUMIDO/LUCRO REAL', 'NORMAL - LUCRO REAL'];
-  const types = ['NFS-e — Portal Nacional', 'NF-e'];
+  const types = ['NFS-e — Portal Nacional'];
   const specialRegimes = ["SEM REGIME TRIBUTÁRIO ESPECIAL", "MICRO EMPRESA MUNICIPAL", "ESTIMATIVA", "SOCIEDADE DE PROFISSIONAIS", "COOPERATIVA", "MICROEMPRESÁRIO INDIVIDUAL - MEI", "MICROEMPRESA OU PEQUENO PORTE - ME EPP", "LUCRO REAL", "LUCRO PRESUMIDO", "TRIBUTAÇÃO NORMAL", "SIMPLES NACIONAL COM EXCESSO DO SUBLIMITE", "EMPRESA DE RESPONSABILIDADE LIMITADA"];
   const taxes = ['INSS','ISS','CSLL','IRPJ','PIS','COFINS','IBS','CBS'];
   const ufs = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
@@ -38,6 +38,10 @@
   }
   function validate(p) {
     const e={};
+    const municipal = String(p.inscricaoMunicipal ?? '').trim();
+    if (!municipal || municipal.length > 255) {
+      e.inscricaoMunicipal = 'Informe a Inscrição Municipal (até 255 caracteres).';
+    }
     if (!['unico','varios'].includes(p.quantidade)) e.quantidade='Selecione uma das opções.';
     if (!p.cnpj || !String(p.cnpj).trim()) e.cnpj='Informe o CNPJ emissor da nota.';
     else if (!validCnpj(p.cnpj)) e.cnpj='CNPJ inválido. Confira os 14 caracteres e os dígitos verificadores.';
@@ -56,7 +60,7 @@
     return e;
   }
   function normalize(p) {
-    const v={quantidade:p.quantidade,cnpj:cnpjValue(p.cnpj),empresa:String(p.empresa||'').trim(),uf:p.uf,cidade:String(p.cidade||'').trim(),regime:p.regime,regimeEspecial:p.regimeEspecial,cst:String(p.cst??'').trim(),cct:String(p.cct??'').trim(),tipos:p.tipos,cnae:String(p.cnae||'').trim(),nbs:String(p.nbs||'').trim(),servico:String(p.servico||'').trim(),retencao:p.retencao,impostos:{}};
+    const v={quantidade:p.quantidade,cnpj:cnpjValue(p.cnpj),inscricaoMunicipal:String(p.inscricaoMunicipal ?? '').trim(),empresa:String(p.empresa||'').trim(),uf:p.uf,cidade:String(p.cidade||'').trim(),regime:p.regime,regimeEspecial:p.regimeEspecial,cst:String(p.cst??'').trim(),cct:String(p.cct??'').trim(),tipos:p.tipos,cnae:String(p.cnae||'').trim(),nbs:String(p.nbs||'').trim(),servico:String(p.servico||'').trim(),retencao:p.retencao,impostos:{}};
     for(const tax of taxes) v.impostos[tax]=parseRate(p.impostos && p.impostos[tax]);
     return v;
   }

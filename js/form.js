@@ -11,9 +11,9 @@
   let attempted=false, pending=null, lastPayload='', receipt=null;
   const read = () => {
     const p={impostos:{}};
-    for(const key of ['cnpj','empresa','uf','cidade','regime','regimeEspecial','cst','cct','cnae','nbs','servico'])p[key]=document.querySelector('[data-field="'+key+'"]').value;
+    for(const key of ['cnpj','inscricaoMunicipal','empresa','uf','cidade','regime','regimeEspecial','cst','cct','cnae','nbs','servico'])p[key]=document.querySelector('[data-field="'+key+'"]').value;
     for(const key of ['quantidade','retencao'])p[key]=form.querySelector('[data-field="'+key+'"]:checked')?.value || '';
-    p.tipos=Array.from(form.querySelectorAll('[data-field="tipos"]:checked'),x=>x.value);
+    p.tipos = ['NFS-e — Portal Nacional'];
     for(const tax of NFSE.taxes)p.impostos[tax]=document.getElementById('tax-'+tax).value;
     return p;
   };

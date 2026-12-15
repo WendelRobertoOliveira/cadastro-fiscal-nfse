@@ -13,7 +13,7 @@ O cadastro para emissão de notas exigia informações dispersas: dados de cada 
 - Um cadastro por CNPJ emissor.
 - Máscara e validação dos dígitos verificadores do CNPJ, com suporte a caracteres alfanuméricos. Não consulta a situação cadastral na Receita Federal.
 - Regime tributário e regime tributário especial.
-- Seleção do emissor utilizado, conforme a nomenclatura do sistema de origem.
+- Inscrição Municipal obrigatória por CNPJ e orientação para conferir o cadastro no Portal Nacional da NFS-e, único emissor compatível com a integração.
 - CNAE, NBS e Código de Tributação Nacional (LC116), com código e descrição de até 255 caracteres.
 - Impostos, retenção e exemplos de valor bruto e líquido.
 - Campos obrigatórios CST e CCT, com a faixa de 0 a 100 solicitada no projeto. A faixa é uma regra deste formulário e não substitui tabelas fiscais oficiais.
